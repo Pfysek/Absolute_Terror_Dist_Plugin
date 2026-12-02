@@ -29,6 +29,17 @@ CPMAddPackage(
         GIT_TAG 9.0.3
 )
 
+set(RTNEURAL_EIGEN ON CACHE BOOL "Use Eigen backend for RTNeural" FORCE)
+
+CPMAddPackage(
+        NAME RTneural
+        GIT_REPOSITORY https://github.com/jatinchowdhury18/RTNeural
+        GIT_TAG main
+)
+
+add_subdirectory(RTNeural)
+target_link_libraries(${PROJECT_NAME} LINK_PUBLIC RTNeural)
+
 # ==============================================================================
 # SOURCE FILES
 # ==============================================================================
